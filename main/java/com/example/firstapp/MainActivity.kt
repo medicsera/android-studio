@@ -2,6 +2,7 @@ package com.example.firstapp
 
 import com.example.firstapp.R
 import android.os.Bundle
+import android.widget.Space
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -9,6 +10,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -52,12 +54,16 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     LazyVerticalStaggeredGrid(
-                        columns = StaggeredGridCells.Fixed(2)
-                    ){
+                        columns = StaggeredGridCells.Fixed(2),
+                        contentPadding = PaddingValues(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalItemSpacing = 16.dp
+                    ) {
                         items(DataSource.topics) { topic ->
                             TopicCard(topic)
                         }
                     }
+
                 }
             }
         }
@@ -74,7 +80,8 @@ fun TopicCard(topic: Topic){
             .padding(4.dp),
         shape = RoundedCornerShape(12.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-    ) {
+
+    )  {
         Row(
             modifier = Modifier
                 .fillMaxSize()
@@ -115,10 +122,9 @@ fun TopicCard(topic: Topic){
                         style = MaterialTheme.typography.labelMedium
                     )
                 }
+
             }
+
         }
     }
-
-
-
 }
