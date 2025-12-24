@@ -1,4 +1,4 @@
-package com.example.firstapp
+package com.example.animeapp
 
 import org.junit.Test
 
